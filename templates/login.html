@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Login</title>
+  </head>
+  <body>
+    <div class="app auth">
+      <div class="card" aria-labelledby="login-title">
+        <div style="text-align:center;margin-bottom:6px">
+          <div class="logo" aria-hidden>VS</div>
+          <h1 id="login-title" style="margin:10px 0 4px;font-size:20px">Login</h1>
+          <p class="muted" style="margin:0 0 12px">Access your scanner dashboard</p>
+        </div>
+
+        <form method="post" novalidate>
+          <label for="username" class="muted" style="display:block;margin-bottom:6px">Username</label>
+          <input id="username" name="username" type="text" placeholder="you@example.com" data-autofocus required>
+
+          <label for="password" class="muted" style="display:block;margin:12px 0 6px">Password</label>
+          <input id="password" name="password" type="password" placeholder="Your password" required>
+
+          <div class="validation">Please fill in required fields.</div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+            <a href="/register" class="muted">Create account</a>
+            <button type="submit" class="ripple">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    <script src="/static/ui.js"></script>
+  </body>
+</html>

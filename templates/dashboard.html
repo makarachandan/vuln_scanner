@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="icon" href="/static/favicon.svg">
+    <link rel="stylesheet" href="/static/style.css">
+    <title>Dashboard</title>
+  </head>
+  <body>
+    <div class="app">
+      <div class="header">
+        <div class="brand">
+          <div class="logo">VS</div>
+          <div>
+            <div class="title">Vuln Scanner</div>
+            <div class="subtitle">Enter a URL to begin automated checks</div>
+          </div>
+        </div>
+        <div class="links">
+          <a href="/logout" class="muted">Logout</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="hero">
+          <div class="left">
+            <div class="muted">One-click scanning</div>
+            <h2 style="margin:6px 0">Find common website issues fast</h2>
+            <div class="muted">Checks headers, ports and basic misconfigurations. Lightweight and safe.</div>
+            <div class="cta">
+              <form method="post" style="display:flex;gap:8px;align-items:center">
+                <input name="url" type="url" placeholder="https://example.com" required>
+                <button type="submit" class="ripple">Start Scan</button>
+              </form>
+            </div>
+          </div>
+          <div class="right" style="min-width:200px;text-align:right">
+            <div class="muted">Tips</div>
+            <div class="muted" style="margin-top:8px">Scan only sites you own or have permission to test.</div>
+            <div style="margin-top:12px">
+              <!-- Small SVG hero illustration -->
+              <svg width="100" height="80" viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                <rect x="4" y="20" width="60" height="44" rx="6" fill="#071029" stroke="#1f2937"/>
+                <rect x="12" y="28" width="44" height="28" rx="3" fill="#0ea5a7" />
+                <circle cx="82" cy="30" r="14" fill="#60a5fa" opacity="0.95"/>
+                <path d="M70 56c6-8 16-8 22 0" stroke="#7dd3fc" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:12px">
+          <div class="box">
+            <div class="muted">Quick checks</div>
+            <ul>
+              <li>SSL/TLS presence</li>
+              <li>Missing security headers</li>
+              <li>Common open ports</li>
+            </ul>
+          </div>
+          <div class="box">
+            <div class="muted">Output</div>
+            <div class="muted">Results appear immediately on-screen and can be downloaded as JSON.</div>
+          </div>
+        </div>
+
+        <div class="footer">Try a public test site like <span class="muted">http://testphp.vulnweb.com</span></div>
+      </div>
+    </div>
+  </body>
+</html>

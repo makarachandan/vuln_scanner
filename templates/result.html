@@ -1,0 +1,137 @@
+<!doctype html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<link rel="icon" href="/static/favicon.svg">
+		<link rel="stylesheet" href="/static/style.css">
+		<title>Scan Report</title>
+	</head>
+	<body>
+		<div class="app">
+			<div class="header">
+				<div class="brand">
+					<div class="logo">VS</div>
+					<div>
+						<div class="title">Vuln Scanner</div>
+						<div class="subtitle">Automated website security summary</div>
+					</div>
+				</div>
+				<div class="links">
+					<a href="/dashboard" class="muted">← Scan again</a>
+				</div>
+			</div>
+
+				<div class="card">
+				<div class="hero">
+					<div class="left">
+						<div class="muted">Scan Overview</div>
+						<h3 style="margin:6px 0">Quick insights</h3>
+						<div class="muted">Visual summary of findings and prioritized recommendations.</div>
+					</div>
+					<div class="right" style="min-width:220px;text-align:right">
+						<div class="muted">Risk</div>
+						<div style="margin-top:6px"><span class="badge {{ severity|lower }}">{{ severity }}</span></div>
+						<div class="muted" style="margin-top:8px">{{ ports|length }} open ports · {{ headers|length }} missing headers</div>
+					</div>
+				</div>
+				<div class="row" style="justify-content:space-between;align-items:center">
+					<div>
+						<div class="muted">URL</div>
+						<div style="font-weight:700">{{ url }}</div>
+					</div>
+					<div style="text-align:right">
+						<div class="muted">SSL</div>
+						<div>{{ ssl }}</div>
+					</div>
+				</div>
+
+				<div class="grid">
+					<div class="box">
+						<div class="muted">Risk Level</div>
+						<div style="margin-top:8px"><span class="badge {{ severity|lower }}">{{ severity }}</span></div>
+						<div class="muted" style="margin-top:10px">Quick summary and recommended fixes below.</div>
+					</div>
+
+					<div class="box">
+						<div class="muted">Open Ports</div>
+						<div style="margin-top:8px">{{ ports if ports else "None" }}</div>
+					</div>
+				</div>
+
+				<div class="grid">
+					<div class="box">
+						<div class="muted">Missing Security Headers</div>
+						<ul>
+							{% if headers and headers|length > 0 %}
+								{% for h in headers %}<li>{{ h }}</li>{% endfor %}
+							{% else %}
+								<li class="muted">None</li>
+							{% endif %}
+						</ul>
+					</div>
+
+					<div class="box">
+						<div class="muted">Recommendations</div>
+						<ul>
+							{% for r in recommendations %}
+								<li>{{ r }}</li>
+							{% endfor %}
+						</ul>
+					</div>
+				</div>
+
+				<div class="grid" style="margin-top:12px;align-items:start">
+					<div class="box chart-wrap">
+						<canvas id="summaryChart" width="400" height="220"></canvas>
+					</div>
+
+					<div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+						<div style="display:flex;gap:12px">
+							<button id="download">Download JSON</button>
+						</div>
+						<div class="muted">Export or review details.</div>
+					</div>
+				</div>
+
+				<div class="footer">Note: This scanner performs basic checks. Use for authorized testing only.</div>
+			</div>
+		</div>
+
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+		<script>
+			const report = {{ {'url': url, 'ssl': ssl, 'severity': severity, 'ports': ports, 'headers': headers, 'recommendations': recommendations}|tojson }};
+
+			// Download JSON
+			document.getElementById('download').addEventListener('click', ()=>{
+				const blob = new Blob([JSON.stringify(report, null, 2)], {type:'application/json'});
+				const url = URL.createObjectURL(blob);
+				const a = document.createElement('a');
+				a.href = url; a.download = 'scan_report.json';
+				document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+			});
+
+			// Chart summary: Open Ports vs Missing Headers
+			const ctx = document.getElementById('summaryChart').getContext('2d');
+			const chart = new Chart(ctx, {
+				type: 'bar',
+				data: {
+					labels: ['Open Ports','Missing Headers'],
+					datasets: [{
+						label: 'Findings',
+						data: [report.ports.length, report.headers.length],
+						backgroundColor: ['rgba(34,197,94,0.6)','rgba(239,68,68,0.6)'],
+						borderColor: ['rgba(34,197,94,1)','rgba(239,68,68,1)'],
+						borderWidth:1
+					}]
+				},
+				options: {
+					responsive:true,
+					maintainAspectRatio:false,
+					scales:{y:{beginAtZero:true,precision:0}}
+				}
+			});
+		</script>
+		<script src="/static/ui.js"></script>
+	</body>
+</html>
